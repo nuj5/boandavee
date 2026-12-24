@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bo &amp; Avee — Together since August 14, 2025</title>
+  <meta name="description" content="Bo &amp; Avee — together since August 14, 2025, and counting.">
+  <meta name="theme-color" content="#0c1410">
+  <meta property="og:title" content="Bo &amp; Avee — And counting">
+  <meta property="og:description" content="Together since August 14, 2025. Every second adds up.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230c1410'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23e8b86d' text-anchor='middle'%3EB%26A%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #0c1410;
+      --night-2: #111b15;
+      --cream: #f3eee4;
+      --muted: #94a096;
+      --gold: #e8b86d;
+      --gold-soft: rgba(232, 184, 109, 0.6);
+      --sage: #9ab39e;
+      --sage-soft: rgba(154, 179, 158, 0.55);
+      --line: rgba(243, 238, 228, 0.13);
+      --serif: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1100px 700px at 50% 116%, rgba(69, 96, 78, 0.46) 0%, rgba(12, 20, 16, 0) 64%),
+        radial-gradient(800px 620px at 4% -8%, rgba(232, 184, 109, 0.14) 0%, rgba(12, 20, 16, 0) 58%),
+        radial-gradient(760px 560px at 100% 10%, rgba(104, 137, 115, 0.16) 0%, rgba(12, 20, 16, 0) 62%),
+        var(--night);
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--gold); color: var(--night); }
+
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    /* ---------- Ambient background ---------- */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      opacity: 0.7;
+      background-image:
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(243, 238, 228, 0.65), transparent 100%),
+        radial-gradient(1px 1px at 24% 72%, rgba(243, 238, 228, 0.45), transparent 100%),
+        radial-gradient(1.5px 1.5px at 38% 10%, rgba(232, 184, 109, 0.65), transparent 100%),
+        radial-gradient(1px 1px at 52% 86%, rgba(243, 238, 228, 0.5), transparent 100%),
+        radial-gradient(1.5px 1.5px at 66% 20%, rgba(243, 238, 228, 0.55), transparent 100%),
+        radial-gradient(1px 1px at 79% 64%, rgba(154, 179, 158, 0.65), transparent 100%),
+        radial-gradient(1.5px 1.5px at 90% 30%, rgba(243, 238, 228, 0.6), transparent 100%),
+        radial-gradient(1px 1px at 8% 52%, rgba(232, 184, 109, 0.55), transparent 100%),
+        radial-gradient(1px 1px at 94% 82%, rgba(243, 238, 228, 0.45), transparent 100%),
+        radial-gradient(1px 1px at 44% 42%, rgba(243, 238, 228, 0.28), transparent 100%),
+        radial-gradient(1px 1px at 61% 54%, rgba(243, 238, 228, 0.3), transparent 100%),
+        radial-gradient(1px 1px at 18% 90%, rgba(243, 238, 228, 0.32), transparent 100%),
+        radial-gradient(1px 1px at 84% 8%, rgba(232, 184, 109, 0.4), transparent 100%);
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.55;
+      animation: breathe 12s ease-in-out infinite alternate;
+    }
+    .glow-gold {
+      width: 34rem;
+      height: 34rem;
+      left: -12rem;
+      bottom: -16rem;
+      background: rgba(232, 184, 109, 0.16);
+    }
+    .glow-sage {
+      width: 38rem;
+      height: 38rem;
+      right: -14rem;
+      top: -15rem;
+      background: rgba(110, 144, 120, 0.22);
+      animation-delay: -5s;
+    }
+    @keyframes breathe {
+      from { transform: scale(0.92) translate3d(0, 0, 0); opacity: 0.42; }
+      to { transform: scale(1.08) translate3d(12px, -8px, 0); opacity: 0.68; }
+    }
+
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(1020px, 92vw);
+      height: auto;
+      transform: translate(-50%, -52%);
+      opacity: 0.52;
+      animation: drift 90s linear infinite;
+    }
+    @keyframes drift {
+      from { transform: translate(-50%, -52%) rotate(0deg); }
+      to { transform: translate(-50%, -52%) rotate(360deg); }
+    }
+
+    .grain {
+      position: absolute;
+      inset: -50%;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+      background-size: 240px 240px;
+      mix-blend-mode: soft-light;
+    }
+
+    /* ---------- Layout ---------- */
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, 100%);
+      min-height: 100svh;
+      padding: clamp(22px, 3.2vw, 44px) clamp(20px, 4vw, 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .frame {
+      position: fixed;
+      z-index: 1;
+      inset: clamp(10px, 1.5vw, 22px);
+      border: 1px solid rgba(243, 238, 228, 0.11);
+      border-radius: 26px;
+      pointer-events: none;
+    }
+    .frame::before, .frame::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 0.72rem;
+      line-height: 1;
+      opacity: 0.8;
+      background: var(--night);
+      padding: 0 7px;
+    }
+    .frame::before { top: -0.48em; left: 50%; transform: translateX(-50%); }
+    .frame::after { bottom: -0.48em; left: 50%; transform: translateX(-50%); }
+
+    .topline {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 0 clamp(4px, 1.5vw, 18px);
+    }
+    .topline span:first-child { display: inline-flex; align-items: center; gap: 10px; }
+    .topline .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold-soft);
+    }
+
+    main {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: clamp(20px, 3vh, 36px) 0;
+      animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .title-block { position: relative; }
+
+    .title-spark {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: clamp(10px, 1.8vh, 18px);
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+    }
+    .title-spark::before, .title-spark::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft));
+    }
+    .title-spark::after { transform: scaleX(-1); }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(3.5rem, 8.3vw, 7rem);
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: var(--cream);
+      font-variation-settings: "opsz" 100, "SOFT" 50;
+      text-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+    }
+    h1 em {
+      display: inline-block;
+      padding: 0 0.06em;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--gold);
+      letter-spacing: -0.03em;
+      transform: translateY(-0.015em);
+    }
+
+    .since {
+      margin: clamp(14px, 2.2vh, 22px) 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.31em;
+      text-transform: uppercase;
+    }
+    .since::before, .since::after {
+      content: "";
+      width: clamp(18px, 4vw, 44px);
+      height: 1px;
+      background: var(--line);
+    }
+    .since time { color: #c4ccc5; }
+
+    /* ---------- Counter ---------- */
+    .counter {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(8px, 1.9vw, 24px);
+      margin-top: clamp(28px, 5vh, 56px);
+      padding: 0 4px;
+    }
+
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: clamp(64px, 8vw, 98px);
+    }
+
+    .num {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(2.35rem, 5.4vw, 4.7rem);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      color: var(--cream);
+      font-variant-numeric: tabular-nums lining-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+    }
+    .unit-days { min-width: clamp(130px, 18vw, 250px); }
+    .unit-days .num {
+      font-size: clamp(5.2rem, 12.6vw, 11rem);
+      line-height: 0.8;
+      letter-spacing: -0.055em;
+      background: linear-gradient(180deg, #fffaf0 8%, #e9dfcd 58%, #cdbfa8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.28));
+    }
+
+    .label {
+      display: block;
+      margin-top: clamp(12px, 1.8vh, 18px);
+      color: var(--muted);
+      font-size: clamp(0.6rem, 0.9vw, 0.72rem);
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding-left: 0.3em;
+    }
+    .unit-days .label { color: var(--gold); }
+
+    .colon {
+      align-self: flex-start;
+      margin-top: clamp(1.05rem, 2.7vw, 2.2rem);
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1;
+      color: rgba(243, 238, 228, 0.28);
+      animation: blink 2s ease-in-out infinite;
+      user-select: none;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.38; } }
+
+    .num.tick { animation: tick 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes tick {
+      0% { opacity: 0.4; transform: translateY(-0.07em); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Live line + facts ---------- */
+    .counting {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: clamp(28px, 5vh, 50px);
+      color: var(--cream);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+    }
+    .counting .line {
+      width: clamp(26px, 5vw, 52px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--line));
+    }
+    .counting .line:last-child { transform: scaleX(-1); }
+    .pulse-star {
+      color: var(--gold);
+      font-size: 0.85rem;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.86) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.12) rotate(45deg); }
+    }
+
+    .facts {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 3vw, 30px);
+      margin-top: clamp(14px, 2.4vh, 22px);
+      color: var(--muted);
+      font-size: clamp(0.7rem, 1vw, 0.78rem);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .facts b {
+      margin-right: 5px;
+      color: #d7d1c5;
+      font-family: var(--serif);
+      font-size: 1.18em;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    .facts .rule {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+    }
+
+    /* ---------- Pair signature ---------- */
+    .pair {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: clamp(14px, 2.6vw, 28px);
+      margin-top: clamp(28px, 5vh, 52px);
+    }
+    .person { display: flex; flex-direction: column; align-items: center; gap: 9px; }
+    .monogram {
+      position: relative;
+      width: clamp(50px, 6vw, 62px);
+      height: clamp(50px, 6vw, 62px);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease, color 0.4s ease;
+    }
+    .monogram::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      transition: border-color 0.4s ease;
+    }
+    .monogram-b {
+      border: 1px solid rgba(232, 184, 109, 0.58);
+      color: var(--gold);
+      background: rgba(232, 184, 109, 0.055);
+    }
+    .monogram-a {
+      border: 1px solid rgba(154, 179, 158, 0.58);
+      color: var(--sage);
+      background: rgba(154, 179, 158, 0.055);
+    }
+    .person:hover .monogram { transform: translateY(-4px); }
+    .person:hover .monogram::after { border-color: currentColor; opacity: 0.52; }
+    .person:hover .monogram-b { background: var(--gold); color: var(--night); }
+    .person:hover .monogram-a { background: var(--sage); color: var(--night); }
+    .person .name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: #e3ded4;
+    }
+    .bond {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: clamp(16px, 2.2vw, 22px);
+      color: rgba(243, 238, 228, 0.3);
+    }
+    .bond .bond-line { width: clamp(18px, 3vw, 36px); height: 1px; background: currentColor; }
+    .bond svg { width: 14px; height: 14px; color: var(--gold); opacity: 0.9; }
+
+    .footer {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 clamp(4px, 1.5vw, 18px);
+      color: rgba(148, 160, 150, 0.72);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.23em;
+      text-transform: uppercase;
+    }
+    .footer .heart { color: var(--gold); letter-spacing: 0; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 720px) {
+      .stage { padding-top: 26px; padding-bottom: 24px; }
+      .frame { border-radius: 22px; }
+      .topline { font-size: 0.54rem; letter-spacing: 0.18em; }
+      .topline span:last-child { display: none; }
+      .topline { justify-content: center; }
+      main { padding: 16px 0 12px; }
+
+      h1 { font-size: clamp(3.25rem, 16vw, 5rem); }
+      .title-spark { margin-bottom: 6px; }
+      .since { font-size: 0.58rem; letter-spacing: 0.22em; gap: 10px; }
+      .since::before, .since::after { width: 16px; }
+
+      .counter {
+        flex-wrap: wrap;
+        gap: 0;
+        margin-top: 26px;
+        width: 100%;
+        max-width: 420px;
+      }
+      .unit-days {
+        flex: 0 0 100%;
+        min-width: 0;
+        margin-bottom: 14px;
+      }
+      .unit-days .num { font-size: clamp(6.2rem, 31vw, 9rem); }
+      .unit-days .label { margin-top: 10px; }
+      .colon { display: none; }
+      .unit:not(.unit-days) { flex: 1 1 28%; min-width: 0; }
+      .unit:not(.unit-days) .num { font-size: clamp(2rem, 10.5vw, 2.9rem); }
+      .unit:not(.unit-days) .label { font-size: 0.54rem; letter-spacing: 0.22em; margin-top: 9px; }
+
+      .counting { margin-top: 22px; font-size: 0.6rem; letter-spacing: 0.26em; gap: 9px; }
+      .facts { gap: 12px; font-size: 0.62rem; letter-spacing: 0.06em; margin-top: 10px; }
+      .facts b { margin-right: 3px; }
+      .pair { margin-top: 24px; }
+      .person .name { font-size: 0.98rem; }
+      .footer { flex-direction: column; justify-content: center; gap: 7px; text-align: center; font-size: 0.52rem; letter-spacing: 0.17em; padding-bottom: 4px; }
+    }
+
+    @media (max-height: 760px) and (min-width: 721px) {
+      .stage { padding-top: 26px; padding-bottom: 24px; }
+      main { padding: 12px 0; }
+      .counter { margin-top: 26px; }
+      .counting { margin-top: 26px; }
+      .pair { margin-top: 26px; }
+      h1 { font-size: clamp(3.3rem, 7.4vw, 6rem); }
+      .title-spark { margin-bottom: 8px; }
+      .since { margin-top: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      main { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="glow glow-gold"></div>
+    <div class="glow glow-sage"></div>
+    <svg class="orbit" viewBox="0 0 900 900" fill="none">
+      <circle cx="450" cy="450" r="330" stroke="rgba(243,238,228,0.075)" stroke-width="1"/>
+      <circle cx="450" cy="450" r="406" stroke="rgba(243,238,228,0.05)" stroke-width="1" stroke-dasharray="2 12"/>
+      <ellipse cx="450" cy="450" rx="420" ry="206" transform="rotate(-24 450 450)" stroke="rgba(232,184,109,0.16)" stroke-width="1"/>
+      <ellipse cx="450" cy="450" rx="420" ry="206" transform="rotate(36 450 450)" stroke="rgba(154,179,158,0.12)" stroke-width="1"/>
+      <circle cx="710" cy="255" r="3.2" fill="#e8b86d"/>
+      <circle cx="170" cy="610" r="2.4" fill="#9ab39e"/>
+    </svg>
+    <div class="grain"></div>
+  </div>
+  <div class="frame" aria-hidden="true"></div>
+
+  <div class="stage">
+    <header class="topline">
+      <span><i class="dot" aria-hidden="true"></i> A little timeline of us</span>
+      <span>Est. 2025 · Still counting</span>
+    </header>
+
+    <main>
+      <div class="title-block">
+        <div class="title-spark" aria-hidden="true">✦</div>
+        <h1>Bo <em>&amp;</em> Avee</h1>
+        <p class="since">Together since <time datetime="2025-08-14">August 14, 2025</time></p>
+      </div>
+
+      <section class="counter" role="timer" aria-live="off" aria-label="Time spent together since August 14, 2025">
+        <div class="unit unit-days">
+          <span class="num" id="days">497</span>
+          <span class="label">Days</span>
+        </div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="unit">
+          <span class="num" id="hours">00</span>
+          <span class="label">Hours</span>
+        </div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="unit">
+          <span class="num" id="minutes">00</span>
+          <span class="label">Minutes</span>
+        </div>
+        <span class="colon" aria-hidden="true">:</span>
+        <div class="unit">
+          <span class="num" id="seconds">00</span>
+          <span class="label">Seconds</span>
+        </div>
+      </section>
+
+      <div class="counting" aria-hidden="true">
+        <span class="line"></span>
+        <span>And counting</span>
+        <span class="pulse-star">✦</span>
+        <span class="line"></span>
+      </div>
+
+      <div class="facts" aria-label="The same time, in other units">
+        <span><b id="weeks">71</b> weeks</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span><b id="months">16</b> months</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span><b id="years">1.36</b> years</span>
+      </div>
+
+      <div class="pair" aria-label="Bo and Avee">
+        <div class="person">
+          <span class="monogram monogram-b" aria-hidden="true">B</span>
+          <span class="name">Bo</span>
+        </div>
+        <div class="bond" aria-hidden="true">
+          <span class="bond-line"></span>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.2S3.8 16.4 3.8 9.9A4.5 4.5 0 0 1 12 7.1a4.5 4.5 0 0 1 8.2 2.8c0 6.5-8.2 11.3-8.2 11.3Z"/></svg>
+          <span class="bond-line"></span>
+        </div>
+        <div class="person">
+          <span class="monogram monogram-a" aria-hidden="true">A</span>
+          <span class="name">Avee</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>One day at a time</span>
+      <span>Made with <span class="heart" aria-hidden="true">♥</span> &amp; a little code</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // The beginning: August 14, 2025 at 12:00 AM local time.
+      var start = new Date(2025, 7, 14, 0, 0, 0, 0);
+
+      var els = {
+        days: document.getElementById('days'),
+        hours: document.getElementById('hours'),
+        minutes: document.getElementById('minutes'),
+        seconds: document.getElementById('seconds'),
+        weeks: document.getElementById('weeks'),
+        months: document.getElementById('months'),
+        years: document.getElementById('years')
+      };
+
+      var previous = { days: null, hours: null, minutes: null, seconds: null };
+
+      function pad(value) {
+        return value < 10 ? '0' + value : String(value);
+      }
+
+      function setNumber(key, value, animate) {
+        if (previous[key] === value) return;
+        var el = els[key];
+        var text = key === 'days' || key === 'weeks' || key === 'months' ? String(value) : pad(value);
+        el.textContent = text;
+        if (animate) {
+          el.classList.remove('tick');
+          void el.offsetWidth;
+          el.classList.add('tick');
+        }
+        previous[key] = value;
+      }
+
+      function update() {
+        var now = new Date();
+        var diff = Math.max(0, now.getTime() - start.getTime());
+        var totalSeconds = Math.floor(diff / 1000);
+
+        var days = Math.floor(totalSeconds / 86400);
+        var hours = Math.floor((totalSeconds % 86400) / 3600);
+        var minutes = Math.floor((totalSeconds % 3600) / 60);
+        var seconds = totalSeconds % 60;
+
+        // Whole calendar months since August 14, 2025.
+        var months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+        if (now.getDate() < start.getDate()) months -= 1;
+        months = Math.max(0, months);
+
+        var weeks = Math.floor(days / 7);
+        var years = (diff / (365.2425 * 86400000)).toFixed(2);
+
+        var secondsChanged = previous.seconds !== null && previous.seconds !== seconds;
+        setNumber('days', days, previous.days !== null && previous.days !== days);
+        setNumber('hours', hours, previous.hours !== null && previous.hours !== hours);
+        setNumber('minutes', minutes, previous.minutes !== null && previous.minutes !== minutes);
+        setNumber('seconds', seconds, secondsChanged || previous.seconds === null);
+        els.weeks.textContent = String(Math.max(0, weeks));
+        els.months.textContent = String(months);
+        els.years.textContent = Number(years) >= 0 ? years : '0.00';
+
+        document.title = days + ' days together · Bo & Avee';
+      }
+
+      update();
+      // Tick on the second boundary so the display never drifts.
+      function schedule() {
+        var delay = 1000 - (Date.now() % 1000) + 20;
+        window.setTimeout(function () {
+          update();
+          schedule();
+        }, delay);
+      }
+      schedule();
+    })();
+  </script>
+</body>
+</html>
